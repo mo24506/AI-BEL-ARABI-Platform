@@ -917,7 +917,7 @@
       </article>`; }).join("");
     }
     $("#eps").innerHTML = W.map((w, i) => `<article class="ep" id="${esc(w.id)}">
-      <div class="ep-date"><span class="ep-no">EP ${pad(W.length - i)}</span><b>${esc(w.date.day)}</b><span class="ep-m">${esc(w.date.month)} ${esc(w.date.year)}</span><span class="ep-w">${esc(w.date.weekday)}</span>${w.date.time ? `<span class="ep-t">${icon("clock")} ${esc(w.date.time)}</span>` : ""}</div>
+      <div class="ep-date"><span class="ep-no">EP ${pad(w.ep || W.length - i)}</span><b>${esc(w.date.day)}</b><span class="ep-m">${esc(w.date.month)} ${esc(w.date.year)}</span><span class="ep-w">${esc(w.date.weekday)}</span>${w.date.time ? `<span class="ep-t">${icon("clock")} ${esc(w.date.time)}</span>` : ""}</div>
       <div class="ep-body">
         <span class="ep-topic">${esc(w.topic)}</span>
         <h3>${esc(w.title)}</h3>
