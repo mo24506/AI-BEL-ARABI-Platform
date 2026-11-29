@@ -34,6 +34,7 @@ window.WEBINARS = [
     speaker: { name: "Mohamed Zahra", role: "Founder of AI Bel Araby" },
     about: "A live webinar on how to leverage different AI tools in biotechnology research and development.",
     tags: ["Live", "Hosted by our founder"],
-    posters: ["ai-reshaping.jpg", "leverage-ai.jpg"]
+    posters: ["ai-reshaping.jpg", "leverage-ai.jpg"],
+    recording: "https://drive.google.com/file/d/10ogN0K0WeBH9Yywyg6LBRzESru-355rY/view?usp=sharing"
   }
 ];
