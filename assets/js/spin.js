@@ -34,7 +34,7 @@
     p10: ["10% off", "You won 10% off your AI Biovision ticket."],
     p20: ["20% off", "You won 20% off your AI Biovision ticket."],
     p50: ["50% off", "You won 50% off your AI Biovision ticket!"],
-    free: ["A free ticket!", "You won a free AI Biovision ticket. Only 20 people can win this."]
+    free: ["A free ticket!", "You won a free AI Biovision ticket!"]
   };
   const KEY = "aib:biovision:spin";
 
@@ -86,7 +86,7 @@
       <div class="sw-copy">
         <span class="sw-tag">${icon("spark")} Limited offer</span>
         <h2>AI Biovision <em>Tickets</em><br>Spin Wheel</h2>
-        <p>Spin once for a discount on your AI Biovision ticket, or win one of only <b>${CFG.freeLimit} free tickets</b>.</p>
+        <p>Spin once for a chance to win a discount or a free AI Biovision ticket.</p>
         <div id="swPanel"></div>
       </div>
       <div class="sw-stage">
