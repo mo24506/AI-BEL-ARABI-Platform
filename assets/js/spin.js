@@ -1,9 +1,8 @@
 /* =====================================================================
    AI Biovision Tickets — spin wheel
    ---------------------------------------------------------------------
-   • One spin per person: saved in this browser (survives refresh) AND
-     tied to the phone number through a shared online counter, so the
-     same number can't spin again from another browser or device.
+   • One spin per person: the result is saved in this browser
+     (localStorage + cookie), so refreshing the page doesn't give a new spin.
    • Free ticket: max 20 winners in total (shared online counter).
      If 20 are gone, or the counter can't be reached, a "free ticket"
      spin becomes 50% instead.
@@ -107,7 +106,7 @@
       <span class="sw-r-k">${fresh ? "Congratulations" : "You already spun"}</span>
       <b>${esc(t)}</b><p>${esc(d)}</p>
       <div class="sw-code"><span>Your code</span><strong>${esc(r.code)}</strong><button type="button" id="swCopy">${icon("copy")} Copy</button></div>
-      <p class="sw-how">Send this code and your name on WhatsApp to claim your prize.</p>
+      <p class="sw-how">Send this code on WhatsApp to claim your prize.</p>
       <a class="btn btn-primary" href="${A.phoneHref()}" target="_blank" rel="noopener">${icon("chat")} Claim on WhatsApp</a>
     </div>`;
     $("#swCopy").addEventListener("click", () => { (navigator.clipboard ? navigator.clipboard.writeText(r.code) : Promise.reject()).then(() => A.toast("Code copied"), () => A.toast(r.code)); });
@@ -115,40 +114,28 @@
     if (!fresh) wheel.style.transform = `rotate(${360 - (seg * ang + ang / 2)}deg)`;
   }
 
-  function showForm(msg) {
+  function showForm() {
     hub.disabled = false; hub.textContent = "SPIN";
-    panel.innerHTML = `<form class="sw-form" id="swForm" novalidate>
-      <label><span>Your name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
-      <label><span>WhatsApp number</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
-      <button class="btn btn-primary btn-lg" type="submit">${icon("refresh")} Spin the wheel</button>
-      <p class="sw-err" id="swErr" role="alert">${msg ? esc(msg) : ""}</p>
-      <p class="sw-fine">One spin per person. Your number is only used to verify your prize.</p>
-    </form>`;
-    $("#swForm").addEventListener("submit", (e) => { e.preventDefault(); go(); });
+    panel.innerHTML = `<div class="sw-form">
+      <button class="btn btn-primary btn-lg" type="button" id="swGo">${icon("refresh")} Spin the wheel</button>
+      <p class="sw-fine">One spin per person.</p>
+    </div>`;
+    $("#swGo").addEventListener("click", go);
   }
 
   let busy = false;
-  hub.addEventListener("click", () => { if (!busy && !hub.disabled) { const f = $("#swForm"); if (f) f.requestSubmit ? f.requestSubmit() : go(); } });
+  hub.addEventListener("click", () => { if (!busy && !hub.disabled) go(); });
 
   async function go() {
     if (busy) return;
-    const f = $("#swForm"), err = $("#swErr");
-    const name = f.name.value.trim(), phone = f.phone.value.replace(/[^\d]/g, "").replace(/^20/, "").replace(/^(?=1)/, "0");
-    if (name.length < 2) { err.textContent = "Please enter your name."; f.name.focus(); return; }
-    if (!/^01[0125]\d{8}$/.test(phone)) { err.textContent = "Please enter a valid Egyptian mobile number (01xxxxxxxxx)."; f.phone.focus(); return; }
     if (readSaved()) return showResult(readSaved(), false);
-    busy = true; f.querySelector("button").disabled = true; err.textContent = "";
-    // one spin per phone number, across devices
-    try {
-      const uses = await hit("p" + (await sha(phone)));
-      if (uses > 1) { busy = false; return showForm("This number has already used its spin."); }
-    } catch (e) { /* counter unreachable: the browser lock still applies */ }
+    busy = true; const btn = $("#swGo"); if (btn) btn.disabled = true;
     let prize = pick();
     if (prize === "free") {
       try { const used = await hit("free-tickets"); if (!(used <= CFG.freeLimit)) prize = "p50"; }
       catch (e) { prize = "p50"; }
     }
-    const r = { prize, code: code(prize), name, phone, at: new Date().toISOString() };
+    const r = { prize, code: code(prize), at: new Date().toISOString() };
     save(r);
     try { hit("spins-total"); hit("won-" + prize); } catch (e) {}
     // animate to the chosen slice
