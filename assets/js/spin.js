@@ -20,7 +20,8 @@
     ns: "aibelaraby-biovision-2026",          // change to start a fresh campaign
     freeLimit: 20,
     odds: [["p50", 40], ["p20", 30], ["p10", 22], ["free", 8]],
-    api: "https://abacus.jasoncameron.dev"
+    api: "https://abacus.jasoncameron.dev",
+    claim: "https://wa.me/201039491229"      // "Claim on WhatsApp" opens this chat
   };
   const SEG = [
     { id: "p10", label: "10%", sub: "OFF", color: "#bf182a" },
@@ -107,7 +108,7 @@
       <b>${esc(t)}</b><p>${esc(d)}</p>
       <div class="sw-code"><span>Your code</span><strong>${esc(r.code)}</strong><button type="button" id="swCopy">${icon("copy")} Copy</button></div>
       <p class="sw-how">Send this code on WhatsApp to claim your prize.</p>
-      <a class="btn btn-primary" href="${A.phoneHref()}" target="_blank" rel="noopener">${icon("chat")} Claim on WhatsApp</a>
+      <a class="btn btn-primary" href="${CFG.claim}?text=${encodeURIComponent(`Hi! I won ${t} on the AI Biovision Tickets spin wheel. My code is ${r.code}`)}" target="_blank" rel="noopener">${icon("chat")} Claim on WhatsApp</a>
     </div>`;
     $("#swCopy").addEventListener("click", () => { (navigator.clipboard ? navigator.clipboard.writeText(r.code) : Promise.reject()).then(() => A.toast("Code copied"), () => A.toast(r.code)); });
     const seg = SEG.findIndex((s) => s.id === r.prize);
