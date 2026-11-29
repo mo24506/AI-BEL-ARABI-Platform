@@ -905,6 +905,17 @@
     $("#ahStats").innerHTML = [[W.length, "episodes"], [speakers, "speakers"], ["2", "countries"]].map(([n, l]) => `<span><b>${n}</b>${l}</span>`).join("");
     $("#ahWave").innerHTML = Array.from({ length: 48 }, (_, i) => `<i style="--h:${(18 + Math.abs(Math.sin(i * 0.55) * 62 + Math.sin(i * 1.7) * 18)).toFixed(0)}%;--d:${(i * 0.06).toFixed(2)}s"></i>`).join("");
     $("#airWa").href = WA();
+    const R = W.filter((w) => w.recording && A.parseVideo(w.recording));
+    if (R.length) {
+      $("#records").hidden = false;
+      $("#recs").innerHTML = R.map((w) => { const v = A.parseVideo(w.recording); return `<article class="rec">
+        <div class="rec-player">${v.provider === "file" ? `<video controls preload="metadata" src="${esc(v.src)}"></video>` : `<iframe src="${esc(v.embed)}" title="${esc(w.title)} recording" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}</div>
+        <div class="rec-info"><span class="rec-badge">${icon("play")} Watch now!</span><h3>${esc(w.title)}</h3>
+          <p>${esc(w.about)}</p>
+          <div class="ep-spk"><span class="ep-mic">${icon("chat")}</span><div><b>${esc(w.speaker.name)}</b><small>${esc(w.speaker.role)}</small></div></div>
+          <span class="rec-date">${icon("clock")} Recorded ${esc(w.date.day)} ${esc(w.date.month)} ${esc(w.date.year)}</span></div>
+      </article>`; }).join("");
+    }
     $("#eps").innerHTML = W.map((w, i) => `<article class="ep" id="${esc(w.id)}">
       <div class="ep-date"><span class="ep-no">EP ${pad(W.length - i)}</span><b>${esc(w.date.day)}</b><span class="ep-m">${esc(w.date.month)} ${esc(w.date.year)}</span><span class="ep-w">${esc(w.date.weekday)}</span>${w.date.time ? `<span class="ep-t">${icon("clock")} ${esc(w.date.time)}</span>` : ""}</div>
       <div class="ep-body">
@@ -912,6 +923,7 @@
         <h3>${esc(w.title)}</h3>
         <p>${esc(w.about)}</p>
         <div class="ep-spk"><span class="ep-mic">${icon("chat")}</span><div><b>${esc(w.speaker.name)}</b><small>${esc(w.speaker.role)}</small></div></div>
+        ${w.recording ? `<a class="btn btn-primary btn-sm ep-watch" href="#records">${icon("play")} Watch now!</a>` : ""}
         <div class="ep-tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join("")}${w.review ? `<a href="${esc(w.review)}">Read an attendee's review ${icon("chevron")}</a>` : ""}</div>
       </div>
       <div class="ep-posters ${w.posters.length > 1 ? "two" : ""}">${w.posters.map((f, k) => `<button data-w="${i}" data-k="${k}" aria-label="Open poster"><img src="${P(f)}" alt="${esc(w.title)} poster" loading="lazy"></button>`).join("")}</div>

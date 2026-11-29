@@ -1,6 +1,7 @@
 /* =====================================================================
    AI Bel Araby — WEBINARS (newest first)
    Posters live in assets/img/webinars/
+   recording: paste a Google Drive or YouTube link and it plays on the page
    ===================================================================== */
 window.WEBINARS = [
   {
@@ -22,7 +23,8 @@ window.WEBINARS = [
     about: "Exploring how AI and synthetic biology intersect to shape a safer and more responsible biotechnological future.",
     tags: ["Certificate provided", "International speaker"],
     posters: ["synbio.jpg"],
-    review: "testimonials.html"
+    review: "testimonials.html",
+    recording: "https://drive.google.com/file/d/1OntRh62TKdnEJ-lFj-fCUBzMYHTyiyrt/view?usp=sharing"
   },
   {
     id: "ai-reshaping-biotechnology",
