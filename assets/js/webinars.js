@@ -12,7 +12,8 @@ window.WEBINARS = [
     speaker: { name: "Mostafa Younis", role: "Environmental Researcher & Content Facilitator" },
     about: "An online webinar on protein modeling: how computational tools predict and build protein structures.",
     tags: ["Online", "Live"],
-    posters: ["protein-modeling.jpg"]
+    posters: ["protein-modeling.jpg"],
+    recording: "https://drive.google.com/file/d/1KE-xsZT9v121oipjq3DXU4S9sW-y5wD1/view?usp=sharing"
   },
   {
     id: "ai-x-synthetic-biology",
