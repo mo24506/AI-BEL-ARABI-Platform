@@ -1114,3 +1114,41 @@ body.rmd .site-header, body.rmd .site-header.is-scrolled { background: rgba(250,
   .partners { grid-template-columns: 1fr; gap: 24px; }
 }
 .ed26-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; } .ed26 h2 { color: #fff; margin: 12px 0 14px; } .ed26 p { color: rgba(244,234,217,.68); max-width: 520px; } .ed26 .rmd-card img { aspect-ratio: 4/5; } @media (max-width: 900px) { .ed26-in { grid-template-columns: 1fr; gap: 24px; } .ed26 .rmd-card { max-width: 360px; } }
+
+/* ---------- AI Biovision spin wheel ---------- */
+.spin { position: relative; overflow: hidden; background: radial-gradient(700px 400px at 75% 50%, rgba(191,24,42,.35), transparent 65%), linear-gradient(180deg, #120609, #1c0a0f); color: #fff; padding: 64px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.sw-tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #f3d58a; border: 1px solid rgba(217,164,65,.5); padding: 6px 12px; border-radius: 999px; }
+.sw-copy h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1; margin: 18px 0 14px; letter-spacing: -.03em; }
+.sw-copy h2 em { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #f3d58a; }
+.sw-copy > p { color: rgba(255,255,255,.72); font-size: 1.05rem; max-width: 460px; }
+.sw-copy > p b { color: #f3d58a; }
+.sw-form { margin-top: 26px; display: grid; gap: 12px; max-width: 420px; }
+.sw-form label { display: grid; gap: 6px; font-size: .82rem; color: rgba(255,255,255,.7); font-weight: 500; }
+.sw-form input { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; }
+.sw-form input:focus { outline: none; border-color: #f3d58a; box-shadow: 0 0 0 3px rgba(243,213,138,.2); }
+.sw-form .btn { margin-top: 6px; }
+.sw-err { color: #ff8a95; font-size: .88rem; min-height: 1.2em; }
+.sw-fine { color: rgba(255,255,255,.45); font-size: .78rem; }
+.sw-stage { position: relative; width: min(100%, 440px); aspect-ratio: 1; justify-self: center; }
+.sw-wheel { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 8px #2a0f15, 0 0 0 10px #d9a441, 0 30px 70px -20px rgba(0,0,0,.8), 0 0 80px rgba(191,24,42,.35); transform-origin: 50% 50%; }
+.sw-pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid #f3d58a; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.sw-hub { position: absolute; top: 50%; left: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 5px solid #f3d58a; background: radial-gradient(circle at 35% 30%, #e8324a, #7f0e1b); color: #fff; font-family: var(--f-display); font-weight: 800; font-size: clamp(.9rem, 2vw, 1.2rem); letter-spacing: .06em; box-shadow: 0 8px 20px rgba(0,0,0,.5); z-index: 2; transition: transform .2s; }
+.sw-hub:not(:disabled):hover { transform: translate(-50%, -50%) scale(1.06); }
+.sw-hub:disabled { cursor: default; }
+.sw-result { margin-top: 26px; max-width: 440px; padding: 24px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(243,213,138,.4); }
+.sw-result.pop { animation: pop .5s var(--ease); }
+@keyframes pop { from { transform: scale(.92); opacity: 0; } }
+.sw-r-k { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #f3d58a; }
+.sw-result > b { display: block; font-family: var(--f-display); font-size: 2.2rem; margin: 6px 0; }
+.sw-result > p { color: rgba(255,255,255,.75); }
+.sw-code { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 10px; padding: 12px 14px; border-radius: 12px; background: #0f0f11; border: 1px dashed rgba(243,213,138,.5); }
+.sw-code span { font-size: .75rem; color: rgba(255,255,255,.5); }
+.sw-code strong { font-family: var(--f-mono); font-size: 1.15rem; letter-spacing: .08em; color: #f3d58a; flex: 1; }
+.sw-code button { display: inline-flex; gap: 6px; align-items: center; background: none; border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: .8rem; }
+.sw-how { font-size: .88rem; margin-bottom: 14px; }
+@media (max-width: 900px) {
+  .spin { padding: 44px 0; }
+  .sw-grid { grid-template-columns: 1fr; gap: 30px; }
+  .sw-stage { order: -1; width: min(86%, 360px); }
+}
